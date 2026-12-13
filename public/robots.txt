@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tymur-site.tymurpro.workers.dev/sitemap.xml

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tymur-site",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "vars": {
+    "LEAD_EMAIL_TO": "timyr.l1511@gmail.com",
+    "LEAD_EMAIL_FROM": "site@tymur.dev"
+  },
+  // Відправка заявок на пошту. Розкоментуй, коли:
+  // 1) домен підключено до Cloudflare, 2) увімкнено Email Routing,
+  // 3) адресу LEAD_EMAIL_TO додано і підтверджено в Destination addresses.
+  // "send_email": [
+  //   { "name": "EMAIL", "destination_address": "timyr.l1511@gmail.com" }
+  // ],
+  "observability": { "enabled": true }
+}

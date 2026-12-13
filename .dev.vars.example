@@ -1,0 +1,6 @@
+# Скопіюй цей файл у .dev.vars для локального запуску (npm run dev).
+# .dev.vars НЕ комітиться в git.
+TELEGRAM_BOT_TOKEN=123456:ABC-your-bot-token
+TELEGRAM_CHAT_ID=123456789
+# Тестовий секрет Turnstile (завжди пропускає). На проді — справжній через wrangler secret put.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
