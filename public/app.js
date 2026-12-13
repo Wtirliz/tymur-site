@@ -45,6 +45,55 @@
     }
   }
 
+  // --- «Матриця» на фоні першого екрана
+  (function () {
+    var cv = document.getElementById('matrix');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d');
+    var chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789<>/{}[]=;$#WPphp'.split('');
+    var fs, cols, drops, w, h, raf = null, last = 0, visible = true, step = 1000 / 22;
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fs = w < 600 ? 14 : 16;
+      cols = Math.ceil(w / fs);
+      drops = Array.from({ length: cols }, function () { return Math.random() * -h / fs; });
+      ctx.fillStyle = '#0E0F12'; ctx.fillRect(0, 0, w, h);
+    }
+    function frame() {
+      ctx.fillStyle = 'rgba(14,15,18,0.12)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.font = fs + 'px monospace';
+      for (var i = 0; i < cols; i++) {
+        var y = drops[i] * fs;
+        if (y > 0) {
+          var c = chars[(Math.random() * chars.length) | 0];
+          ctx.fillStyle = Math.random() > 0.96 ? '#F2F3F5' : '#C6F432';
+          ctx.fillText(c, i * fs, y);
+        }
+        if (y > h && Math.random() > 0.975) drops[i] = 0;
+        drops[i] += 1;
+      }
+    }
+    function loop(t) {
+      raf = requestAnimationFrame(loop);
+      if (t - last < step) return;
+      last = t; frame();
+    }
+    function start() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+    size();
+    if (reduce) { for (var k = 0; k < 60; k++) frame(); return; }  // статичний кадр без руху
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; visible ? start() : stop(); }).observe(cv);
+    }
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    start();
+  })();
+
   // --- AOS (анімації при прокрутці)
   function initAOS() {
     if (!window.AOS) return false;
@@ -77,6 +126,27 @@
   var form = document.getElementById('lead');
   if (!form) return;
   var status = document.getElementById('lead-status');
+
+  // Приховані поля: з якої послуги і з якої сторінки прийшов відвідувач
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var service = (q.get('service') || '').slice(0, 100);
+    var from = q.get('from') || '';
+    if (!from && document.referrer) {
+      try {
+        var r = new URL(document.referrer);
+        if (r.origin === location.origin && r.pathname !== location.pathname) from = r.pathname;
+      } catch (err) {}
+    }
+    if (!/^\/[\w\-\/]*$/.test(from)) from = location.pathname;
+    function set(name, v) { var el = form.elements[name]; if (el) { el.value = v; el.setAttribute('value', v); } }
+    set('service', service);
+    set('source_page', from.slice(0, 200));
+    // прибираємо ?service=...&from=... з адресного рядка, щоб посилання лишалось чистим
+    if (q.has('service') || q.has('from')) {
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+  })();
   var dialog = document.getElementById('lead-ok');
   var rules = {
     name: function (v) { return v.length >= 2; },

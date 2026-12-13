@@ -44,6 +44,10 @@ input,textarea,select{font:inherit}
 .btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(198,244,50,.25)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+html,body{overflow-x:clip}
+.hero-wrap{position:relative;overflow:hidden;isolation:isolate}
+#matrix{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.32;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}
+.hero-wrap::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 25% 45%,rgba(14,15,18,.85) 0%,rgba(14,15,18,.4) 55%,transparent 100%)}
 .site-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,15,18,.55);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s,box-shadow .3s}
 .site-header.scrolled{background:rgba(14,15,18,.82);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 body{padding-top:var(--hh,76px)}
@@ -87,6 +91,7 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 </div></header>
 <main>
 
+<div class="hero-wrap"><canvas id="matrix" aria-hidden="true"></canvas>
 <section id="top" style="max-width: 1200px; margin: 0 auto; padding: 96px 32px 112px; display: flex; flex-direction: column; gap: 32px">
 <div class="up" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid #262A33; border-radius: 999px; font-size: 14px; color: #A3A8B3">
 <span class="dot" style="width: 8px; height: 8px; border-radius: 50%; background: #C6F432"></span>Available for new projects · Remote worldwide</div>
@@ -94,7 +99,7 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 <p class="up d2" style="margin: 0; max-width: 680px; font-size: 20px; color: #A3A8B3">I build websites and online stores end to end: from design to online payments, shipping integrations and leads delivered straight to your Telegram or CRM.</p>
 <div class="up d3" style="display: flex; flex-wrap: wrap; gap: 16px">
 <a class="btn" href="#contact" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 12px; background: #C6F432; color: #0E0F12; font-weight: 600; text-decoration: none">Discuss your project</a>
-<a href="#cases" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 12px; border: 1px solid #262A33; font-weight: 600; text-decoration: none">See case studies</a>
+<a href="#cases" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 12px; border: 1px solid #262A33; background: rgba(14,15,18,.75); font-weight: 600; text-decoration: none">See case studies</a>
 </div>
 <div class="up d4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px; margin-top: 48px; padding-top: 32px; border-top: 1px solid #262A33">
 <div><div style="font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums"><span class="count" data-to="4" data-suf="+">4+</span></div><div style="color: #A3A8B3; font-size: 15px">years in WordPress development</div></div>
@@ -103,6 +108,7 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 <div><div style="font-family: Unbounded, sans-serif; font-size: 36px; font-weight: 700; font-variant-numeric: tabular-nums"><span class="count" data-to="24" data-suf="h">24h</span></div><div style="color: #A3A8B3; font-size: 15px">response time</div></div>
 </div>
 </section>
+</div>
 
 <div aria-hidden="true" style="overflow: hidden; border-top: 1px solid #262A33; border-bottom: 1px solid #262A33; padding: 22px 0; font-family: Unbounded, sans-serif; font-size: 20px; color: #A3A8B3; white-space: nowrap"><div class="mq"><span style="padding: 0 28px">WordPress</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">WooCommerce</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">PHP</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">React</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Gutenberg</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">monobank</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Nova Poshta</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Telegram Bot API</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">n8n</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Zoho CRM</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">WPML</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Cloudflare</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">WordPress</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">WooCommerce</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">PHP</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">React</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Gutenberg</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">monobank</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Nova Poshta</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Telegram Bot API</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">n8n</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Zoho CRM</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">WPML</span><span style="color: #C6F432">✦</span><span style="padding: 0 28px">Cloudflare</span><span style="color: #C6F432">✦</span></div></div>
 
@@ -116,36 +122,42 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 <div style="font-family: Unbounded, sans-serif; font-size: 15px; color: #C6F432">01</div>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3">Custom WordPress website</h3>
 <p style="margin: 0; color: #A3A8B3; font-size: 16px">A custom theme without heavy page builders: fast, easy to edit, SEO-ready.</p>
+<a href="/en/wordpress-development/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a>
 </div>
 
 <div class="card" data-aos="fade-up" data-aos-delay="100" style="padding: 32px; border: 1px solid #262A33; border-radius: 20px; background: #0E0F12; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: Unbounded, sans-serif; font-size: 15px; color: #C6F432">02</div>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3">WooCommerce online store</h3>
 <p style="margin: 0; color: #A3A8B3; font-size: 16px">Catalog, online payments, shipping integration and automated order statuses.</p>
+<a href="/en/woocommerce-store/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a>
 </div>
 
 <div class="card" data-aos="fade-up" data-aos-delay="200" style="padding: 32px; border: 1px solid #262A33; border-radius: 20px; background: #0E0F12; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: Unbounded, sans-serif; font-size: 15px; color: #C6F432">03</div>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3">Telegram bots &amp; automation</h3>
 <p style="margin: 0; color: #A3A8B3; font-size: 16px">Leads and orders in Telegram, bots for dealers and customers, n8n workflows.</p>
+<a href="/en/telegram-bots-automation/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a>
 </div>
 
 <div class="card" data-aos="fade-up" data-aos-delay="0" style="padding: 32px; border: 1px solid #262A33; border-radius: 20px; background: #0E0F12; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: Unbounded, sans-serif; font-size: 15px; color: #C6F432">04</div>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3">CRM integrations</h3>
 <p style="margin: 0; color: #A3A8B3; font-size: 16px">Website form leads go straight into Zoho CRM or another system, no manual copying.</p>
+<a href="/en/telegram-bots-automation/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a>
 </div>
 
 <div class="card" data-aos="fade-up" data-aos-delay="100" style="padding: 32px; border: 1px solid #262A33; border-radius: 20px; background: #0E0F12; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: Unbounded, sans-serif; font-size: 15px; color: #C6F432">05</div>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3">Multilingual websites</h3>
 <p style="margin: 0; color: #A3A8B3; font-size: 16px">WPML or Polylang: any number of languages with proper multilingual SEO.</p>
+<a href="/en/wordpress-development/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a>
 </div>
 
 <div class="card" data-aos="fade-up" data-aos-delay="200" style="padding: 32px; border: 1px solid #262A33; border-radius: 20px; background: #0E0F12; display: flex; flex-direction: column; gap: 14px">
 <div style="font-family: Unbounded, sans-serif; font-size: 15px; color: #C6F432">06</div>
 <h3 style="margin: 0; font-size: 22px; line-height: 1.3">Speed &amp; migration</h3>
 <p style="margin: 0; color: #A3A8B3; font-size: 16px">Cloudflare, VPS, WP Engine. Fixes and improvements for Elementor sites.</p>
+<a href="/en/wordpress-support/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a>
 </div>
 
 </div>
@@ -221,14 +233,17 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px">
 <div class="card" data-aos="fade-up" data-aos-delay="0" style="padding: 36px; border: 1px solid #262A33; border-radius: 20px; display: flex; flex-direction: column; gap: 16px">
 <h3 style="margin: 0; font-size: 22px">Landing page</h3><div style="font-family: Unbounded, sans-serif; font-size: 32px">from $200</div>
-<p style="margin: 0; color: #A3A8B3; font-size: 16px">One-page website with a lead form to Telegram, fully responsive, with basic SEO.</p></div>
+<p style="margin: 0; color: #A3A8B3; font-size: 16px">One-page website with a lead form to Telegram, fully responsive, with basic SEO.</p>
+<a href="/en/landing-page/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a></div>
 <div class="card" data-aos="fade-up" data-aos-delay="100" style="padding: 36px; border: 2px solid #C6F432; border-radius: 20px; display: flex; flex-direction: column; gap: 16px; background: #16181D">
 <div style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #C6F432; color: #0E0F12; font-size: 13px; font-weight: 600">Most popular</div>
 <h3 style="margin: 0; font-size: 22px">Online store</h3><div style="font-family: Unbounded, sans-serif; font-size: 32px">from $750</div>
-<p style="margin: 0; color: #A3A8B3; font-size: 16px">WooCommerce with online payments, shipping integration and an admin panel your team will find easy to use.</p></div>
+<p style="margin: 0; color: #A3A8B3; font-size: 16px">WooCommerce with online payments, shipping integration and an admin panel your team will find easy to use.</p>
+<a href="/en/woocommerce-store/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a></div>
 <div class="card" data-aos="fade-up" data-aos-delay="200" style="padding: 36px; border: 1px solid #262A33; border-radius: 20px; display: flex; flex-direction: column; gap: 16px">
 <h3 style="margin: 0; font-size: 22px">Improvements</h3><div style="font-family: Unbounded, sans-serif; font-size: 32px">$15/hr</div>
-<p style="margin: 0; color: #A3A8B3; font-size: 16px">Fixes, speed optimization, integrations and support for an existing site.</p></div>
+<p style="margin: 0; color: #A3A8B3; font-size: 16px">Fixes, speed optimization, integrations and support for an existing site.</p>
+<a href="/en/wordpress-support/" style="margin-top: auto; padding-top: 4px; color: #C6F432; font-weight: 600; text-decoration: none">Learn more →</a></div>
 </div>
 </section>
 
@@ -248,6 +263,8 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #A3A8B3">Name<input type="text" name="name" aria-describedby="err-name" required maxlength="2000" placeholder="Your name" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #343944; background: #0E0F12; color: #F2F3F5"><span class="field-err" id="err-name" aria-live="polite"></span></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #A3A8B3">Email, Telegram or WhatsApp<input type="text" name="contact" aria-describedby="err-contact" required maxlength="2000" placeholder="you@company.com or @username" style="min-height: 52px; padding: 0 16px; border-radius: 12px; border: 1px solid #343944; background: #0E0F12; color: #F2F3F5"><span class="field-err" id="err-contact" aria-live="polite"></span></label>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #A3A8B3">What do you need?<textarea name="message" aria-describedby="err-message" required maxlength="2000" rows="4" placeholder="Briefly describe your project" style="padding: 14px 16px; border-radius: 12px; border: 1px solid #343944; background: #0E0F12; color: #F2F3F5; resize: none"></textarea><span class="field-err" id="err-message" aria-live="polite"></span></label>
+<input type="hidden" name="service" value="">
+<input type="hidden" name="source_page" value="">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 <div class="cf-turnstile" data-sitekey="0x4AAAAAAGtd0KL8AUFawzI9" data-theme="dark" data-language="en"></div>
 <button type="submit" style="min-height: 56px; border: 0; border-radius: 12px; background: #C6F432; color: #0E0F12; font-size: 17px; font-weight: 600; cursor: pointer">Send request</button>
@@ -258,6 +275,7 @@ html:not(.aos-ready) [data-aos]{opacity:1!important;transform:none!important}
 </section>
 
 </main>
+<nav aria-label="Services" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; border-top: 1px solid #262A33"><a href="/en/wordpress-development/" style="color: #A3A8B3">Custom WordPress site</a><a href="/en/woocommerce-store/" style="color: #A3A8B3">WooCommerce store</a><a href="/en/landing-page/" style="color: #A3A8B3">Landing page</a><a href="/en/telegram-bots-automation/" style="color: #A3A8B3">Telegram bots &amp; CRM</a><a href="/en/wordpress-support/" style="color: #A3A8B3">Fixes &amp; support</a></nav>
 <footer style="max-width: 1200px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 14px; color: #A3A8B3">
 <span>© 2026 Tymur Liutsko · WordPress developer, Ukraine</span>
 <span style="display: flex; gap: 20px"><a target="_blank" rel="noopener" href="https://www.upwork.com/freelancers/timyrl?mp_source=share" style="color: #A3A8B3">Upwork</a><a target="_blank" rel="noopener" href="https://www.fiverr.com/s/2pAox2r" style="color: #A3A8B3">Fiverr</a><a target="_blank" rel="noopener" href="https://github.com/Wtirliz" style="color: #A3A8B3">GitHub</a></span>

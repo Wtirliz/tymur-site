@@ -5,11 +5,83 @@
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/"/>
   </url>
   <url>
     <loc>https://tymur-site.tymurpro.workers.dev/en/</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/rozrobka-saitiv-wordpress/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/rozrobka-saitiv-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/wordpress-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/rozrobka-saitiv-wordpress/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/en/wordpress-development/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/rozrobka-saitiv-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/wordpress-development/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/rozrobka-saitiv-wordpress/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/internet-magazyn-woocommerce/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/internet-magazyn-woocommerce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/woocommerce-store/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/internet-magazyn-woocommerce/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/en/woocommerce-store/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/internet-magazyn-woocommerce/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/woocommerce-store/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/internet-magazyn-woocommerce/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/landing-page/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/landing-page/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/landing-page/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/landing-page/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/en/landing-page/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/landing-page/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/landing-page/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/landing-page/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/telegram-boty-avtomatyzatsiia/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/telegram-boty-avtomatyzatsiia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/telegram-bots-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/telegram-boty-avtomatyzatsiia/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/en/telegram-bots-automation/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/telegram-boty-avtomatyzatsiia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/telegram-bots-automation/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/telegram-boty-avtomatyzatsiia/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/pidtrymka-saitiv-wordpress/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/pidtrymka-saitiv-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/wordpress-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/pidtrymka-saitiv-wordpress/"/>
+  </url>
+  <url>
+    <loc>https://tymur-site.tymurpro.workers.dev/en/wordpress-support/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://tymur-site.tymurpro.workers.dev/pidtrymka-saitiv-wordpress/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tymur-site.tymurpro.workers.dev/en/wordpress-support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tymur-site.tymurpro.workers.dev/pidtrymka-saitiv-wordpress/"/>
   </url>
 </urlset>

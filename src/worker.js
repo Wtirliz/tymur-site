@@ -37,6 +37,8 @@ async function handleLead(request, env) {
     contact: clean(form.get('contact'), 200),
     message: clean(form.get('message'), 2000),
     lang: (clean(form.get('lang'), 5) || 'uk').toUpperCase(),
+    service: clean(form.get('service'), 100),
+    source: safePath(form.get('source_page')),
     page: clean(request.headers.get('Referer'), 300),
   };
   if (lead.name.length < 2 || !lead.contact || lead.message.length < 10) {
@@ -73,8 +75,10 @@ async function sendTelegram(env, l) {
   const text =
     `🆕 <b>Нова заявка з сайту</b> (${esc(l.lang)})\n\n` +
     `<b>Ім'я:</b> ${esc(l.name)}\n` +
-    `<b>Контакт:</b> ${esc(l.contact)}\n\n` +
-    `<b>Задача:</b>\n${esc(l.message)}`;
+    `<b>Контакт:</b> ${esc(l.contact)}\n` +
+    (l.service ? `<b>Послуга:</b> ${esc(l.service)}\n` : '') +
+    (l.source ? `<b>Сторінка:</b> ${esc(l.source)}\n` : '') +
+    `\n<b>Задача:</b>\n${esc(l.message)}`;
   const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -93,20 +97,30 @@ async function sendEmail(env, l) {
     `<table style="border-collapse:collapse">` +
     row("Ім'я", esc(l.name)) +
     row('Контакт', esc(l.contact)) +
+    (l.service ? row('Послуга', esc(l.service)) : '') +
+    (l.source ? row('Звідки', esc(l.source)) : '') +
     row('Задача', esc(l.message).replace(/\n/g, '<br>')) +
     (l.page ? row('Сторінка', esc(l.page)) : '') +
     `</table></div>`;
-  const text = `Нова заявка з сайту (${l.lang})\n\nІм'я: ${l.name}\nКонтакт: ${l.contact}\n\nЗадача:\n${l.message}\n`;
+  const text = `Нова заявка з сайту (${l.lang})\n\nІм'я: ${l.name}\nКонтакт: ${l.contact}\n` +
+    (l.service ? `Послуга: ${l.service}\n` : '') + (l.source ? `Звідки: ${l.source}\n` : '') +
+    `\nЗадача:\n${l.message}\n`;
 
   const msg = {
-    from: { email: env.LEAD_EMAIL_FROM, name: 'Сайт tymur.dev' },
-    subject: `Заявка з сайту: ${l.name}`,
+    from: { email: env.LEAD_EMAIL_FROM, name: 'Сайт послуг' },
+    subject: `Заявка з сайту: ${l.name}${l.service ? ' — ' + l.service : ''}`,
     html,
     text,
   };
   if (env.LEAD_EMAIL_TO) msg.to = env.LEAD_EMAIL_TO;
   if (isEmail) msg.replyTo = l.contact; // «Відповісти» в пошті — одразу клієнту
   await env.EMAIL.send(msg);
+}
+
+// Лише внутрішній шлях на кшталт /landing-page/ — без доменів і сміття
+function safePath(v) {
+  const s = (v || '').toString().trim().slice(0, 200);
+  return /^\/[\w\-\/]*$/.test(s) ? s : '';
 }
 
 function clean(v, max) {
